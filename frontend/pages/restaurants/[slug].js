@@ -365,7 +365,7 @@ export default function RestaurantPage({ restaurant, darkMode, setDarkMode }) {
               This {restaurant.starRating}-star rating is calculated based on health inspection data from the Baltimore City Health Department.
             </p>
             <p className={`text-sm ${t.muted}`}>
-              Ratings are based on the number of violations found during official inspections. This is a community tool and not an official government rating.
+              Ratings are based on how many violations were found and how serious they are. Any severe violation (unsafe food temperature, signs of pests, or a complaint investigation) results in 1 star. This is a community tool and not an official government rating.
             </p>
           </div>
 
