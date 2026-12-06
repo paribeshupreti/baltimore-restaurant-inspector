@@ -3,6 +3,7 @@ import Link from 'next/link';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { AlertTriangle, CheckCircle, Search, MapPin, Calendar, Clock, X, Award, Filter, ChevronDown, Sun, Moon, Mail, Info, Send, ExternalLink, TrendingDown, TrendingUp, Share2, Bell, Star } from 'lucide-react';
 import { getRestaurantSlug } from '../utils/slugify.js';
+import AskSafeEats from '../components/AskSafeEats.js';
 
 // Helper function to map zipcode to neighborhood
 const zipcodeToNeighborhood = (zipcode) => {
@@ -171,6 +172,7 @@ export default function Home({ darkMode, setDarkMode }) {
   const [showRequestToast, setShowRequestToast] = useState(false);
   const [showRequestConfirm, setShowRequestConfirm] = useState(false);
   const [pendingRequest, setPendingRequest] = useState('');
+  const [requestedNames, setRequestedNames] = useState([]); // so the Ask box can show "Requested" 
   const searchRef = useRef(null);
 
   // Load restaurant data from JSON file
@@ -388,6 +390,8 @@ export default function Home({ darkMode, setDarkMode }) {
         });
       }
 
+      setRequestedNames(prev => [...prev, pendingRequest.toLowerCase()]);
+
       // Show success toast
       setShowRequestToast(true);
       setTimeout(() => setShowRequestToast(false), 3000);
@@ -597,6 +601,13 @@ export default function Home({ darkMode, setDarkMode }) {
 
         {/* Main Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+          {/* Ask SafeEats (AI agent) */}
+          <AskSafeEats
+            darkMode={darkMode}
+            requestedNames={requestedNames}
+            onRequestRestaurant={(name) => { setPendingRequest(name); setShowRequestConfirm(true); }}
+          />
 
           {/* Featured - Highest/Lowest */}
           {lowestRated && highestRated && (
@@ -1053,7 +1064,7 @@ export default function Home({ darkMode, setDarkMode }) {
                 <div>
                   <h3 className="font-bold text-lg mb-3">Our Mission</h3>
                   <p className={t.muted}>
-                    We make Baltimore's health inspection data easy to understand by converting violation counts into star ratings. This helps you quickly compare restaurants and make informed dining decisions.
+                    We make Baltimore's health inspection data easy to understand by turning inspection reports into star ratings. This helps you quickly compare restaurants and make informed dining decisions.
                   </p>
                 </div>
 
@@ -1063,7 +1074,7 @@ export default function Home({ darkMode, setDarkMode }) {
                     How We Calculate Star Ratings
                   </h4>
                   <p className={`text-sm ${t.muted} mb-3`}>
-                    Baltimore doesn't issue numeric scores. We calculate safety ratings based on the number of violations found during official inspections:
+                    Baltimore doesn't issue numeric scores. We calculate star ratings from the most recent official inspection, based on how many violations were found and how serious they are. Any severe violation (unsafe food temperature, signs of pests, or a complaint investigation) means 1 star.
                   </p>
                 </div>
 
@@ -1074,35 +1085,35 @@ export default function Home({ darkMode, setDarkMode }) {
                       <StarDisplay stars={5} size="md" />
                       <div>
                         <div className="font-semibold text-emerald-600">5 Stars - Perfect</div>
-                        <div className={`text-sm ${t.muted}`}>Zero violations found</div>
+                        <div className={`text-sm ${t.muted}`}>No violations, or a single minor one</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <StarDisplay stars={4} size="md" />
                       <div>
                         <div className="font-semibold text-green-600">4 Stars - Excellent</div>
-                        <div className={`text-sm ${t.muted}`}>1-2 violations found</div>
+                        <div className={`text-sm ${t.muted}`}>1-2 minor or moderate violations</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <StarDisplay stars={3} size="md" />
                       <div>
                         <div className="font-semibold text-yellow-600">3 Stars - Good</div>
-                        <div className={`text-sm ${t.muted}`}>3-4 violations found</div>
+                        <div className={`text-sm ${t.muted}`}>3 violations, or 1-2 that include a major one (e.g. hand sink problems)</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <StarDisplay stars={2} size="md" />
                       <div>
                         <div className="font-semibold text-orange-600">2 Stars - Fair</div>
-                        <div className={`text-sm ${t.muted}`}>5-7 violations found</div>
+                        <div className={`text-sm ${t.muted}`}>4-5 violations</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <StarDisplay stars={1} size="md" />
                       <div>
                         <div className="font-semibold text-red-600">1 Star - Poor</div>
-                        <div className={`text-sm ${t.muted}`}>8+ violations found</div>
+                        <div className={`text-sm ${t.muted}`}>6+ violations, or any severe violation</div>
                       </div>
                     </div>
                   </div>

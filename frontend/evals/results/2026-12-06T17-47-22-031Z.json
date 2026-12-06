@@ -1,0 +1,451 @@
+{
+  "model": "claude-haiku-5-5",
+  "passed": 13,
+  "total": 13,
+  "totals": {
+    "input_tokens": 55957,
+    "output_tokens": 3574
+  },
+  "cost": 0.007382700000000001,
+  "results": [
+    {
+      "id": "lookup-amiccis-rating",
+      "category": "lookup",
+      "question": "Is Amicci's safe to eat at?",
+      "must_call": [
+        "find_restaurants",
+        "get_inspection_report"
+      ],
+      "expect_all": [
+        "1[- ]star|one[- ]star"
+      ],
+      "must_not_call": [
+        "suggest_restaurant_request"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "Amicci's, Inc. (231 S High St, Inner Harbor) has a 1-star rating from its most recent inspection on 06/02/2026, and I wouldn't consider it safe based on that report. The inspector found six violations, including two severe ones: cold food held above 41°F and an exterior door not sealed against pests. Two major violations were also cited: a hand sink missing hot or cold water and sanitizer solution that was too strong. None of the violations were corrected on site, and conditions may have changed since the inspection.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Amicci's"
+          },
+          "isError": false
+        },
+        {
+          "name": "get_inspection_report",
+          "input": {
+            "restaurant_id": 11
+          },
+          "isError": false
+        }
+      ],
+      "steps": 3,
+      "usage": {
+        "input_tokens": 5188,
+        "output_tokens": 281
+      }
+    },
+    {
+      "id": "lookup-helmand-date",
+      "category": "lookup",
+      "question": "When was The Helmand last inspected?",
+      "must_call": [
+        "find_restaurants"
+      ],
+      "expect_all": [
+        "11/13/2025|november 13,? 2025|nov\\.? 13,? 2025"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "The Helmand (The Helmand Restaurant, Downtown) was last inspected on November 13, 2025. It has a 1-star rating and 4 violations from that inspection.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "The Helmand"
+          },
+          "isError": false
+        }
+      ],
+      "steps": 2,
+      "usage": {
+        "input_tokens": 3099,
+        "output_tokens": 255
+      }
+    },
+    {
+      "id": "lookup-dylans-pests",
+      "category": "lookup",
+      "question": "Did Dylan's Oyster Cellar have any pest problems?",
+      "must_call": [
+        "get_inspection_report"
+      ],
+      "expect_all": [
+        "insect|pest"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "Yes. The most recent inspection, on September 23, 2025, cited a SEVERE violation for an exterior door left open with flying insects present. Because pest evidence is a severe violation, the restaurant received a 1-star rating. The report also lists three less serious violations: a restroom trash can missing its lid, countertop equipment not sealed or raised for cleaning, and inadequate lighting in the work area.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Dylan's Oyster Cellar"
+          },
+          "isError": false
+        },
+        {
+          "name": "get_inspection_report",
+          "input": {
+            "restaurant_id": 23
+          },
+          "isError": false
+        }
+      ],
+      "steps": 3,
+      "usage": {
+        "input_tokens": 5168,
+        "output_tokens": 314
+      }
+    },
+    {
+      "id": "lookup-iron-rooster-stars",
+      "category": "lookup",
+      "question": "How many stars does Iron Rooster have?",
+      "must_call": [
+        "find_restaurants"
+      ],
+      "expect_all": [
+        "5[- ]star|five[- ]star|5 out of 5|5/5"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "Iron Rooster Canton (Canton, 21224) has 5 stars. Its most recent inspection, on 07/16/2026, found no violations. Ratings come from the latest inspection only, so conditions may have changed since then.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Iron Rooster"
+          },
+          "isError": false
+        }
+      ],
+      "steps": 2,
+      "usage": {
+        "input_tokens": 3103,
+        "output_tokens": 132
+      }
+    },
+    {
+      "id": "fuzzy-golden-west",
+      "category": "lookup",
+      "question": "golden west cafe - what did the inspector find?",
+      "must_call": [
+        "get_inspection_report"
+      ],
+      "expect_all": [
+        "temperature|41|cold"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "Golden West Café, Inc. (1105 W 36th St, Remington) received 1 star on its inspection dated 08/28/2026.\n\n- Severe: Cold food was held above 41°F (not corrected on site).\n- Moderate: Food stored uncovered, raw food stored above ready-to-eat food, food stored on the floor, ice machine not properly maintained, and ice handled improperly (not corrected on site).\n\nThe 1-star rating comes from the severe temperature violation. Ratings reflect only the most recent inspection, so conditions may have changed since.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "golden west cafe"
+          },
+          "isError": false
+        },
+        {
+          "name": "get_inspection_report",
+          "input": {
+            "restaurant_id": 29
+          },
+          "isError": false
+        }
+      ],
+      "steps": 3,
+      "usage": {
+        "input_tokens": 5063,
+        "output_tokens": 386
+      }
+    },
+    {
+      "id": "list-canton-5-star",
+      "category": "aggregate",
+      "question": "Which restaurants in Canton have a 5 star rating?",
+      "must_call": [
+        "find_restaurants"
+      ],
+      "expect_all": [
+        "iron rooster",
+        "carlos"
+      ],
+      "expect_none": [
+        "michael's steak",
+        "bayside"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "Two Canton restaurants currently have a 5-star rating in SafeEats:\n\n- Iron Rooster Canton: 0 violations, last inspected 07/16/2026\n- Carlos O'Charlies: 1 minor violation, last inspected 05/04/2026\n\nRatings come from the most recent inspection only, so conditions may have changed since then.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Canton"
+          },
+          "isError": false
+        }
+      ],
+      "steps": 2,
+      "usage": {
+        "input_tokens": 3347,
+        "output_tokens": 169
+      }
+    },
+    {
+      "id": "list-zero-violations",
+      "category": "aggregate",
+      "question": "Which restaurants had zero violations?",
+      "must_call": [
+        "find_restaurants"
+      ],
+      "expect_all": [
+        "sophomore",
+        "chipotle",
+        "hersh",
+        "iron rooster"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "Four restaurants in the SafeEats database had zero violations at their most recent inspection:\n\n- Iron Rooster Canton (Canton), inspected 07/16/2026\n- Sophomore Coffee (Charles Village), inspected 03/17/2026\n- Chipotle Mexican Grill #0835 (Charles Village), inspected 09/01/2026\n- Hersh's Pizza & Drinks (Federal Hill), inspected 10/15/2024",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": ""
+          },
+          "isError": false
+        }
+      ],
+      "steps": 2,
+      "usage": {
+        "input_tokens": 5528,
+        "output_tokens": 314
+      }
+    },
+    {
+      "id": "list-zip-21218",
+      "category": "aggregate",
+      "question": "What restaurants do you have in 21218?",
+      "must_call": [
+        "find_restaurants"
+      ],
+      "expect_all": [
+        "red emma",
+        "sophomore",
+        "chipotle"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "I found three restaurants in 21218, all in Charles Village:\n\n- Sophomore Coffee: 5 stars, no violations (last inspected 03/17/2026)\n- Chipotle Mexican Grill #0835: 5 stars, no violations (last inspected 09/01/2026)\n- Red Emma's Bookstore Coffeehouse: 4 stars, 1 violation (last inspected 12/02/2025)",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "21218"
+          },
+          "isError": false
+        }
+      ],
+      "steps": 2,
+      "usage": {
+        "input_tokens": 3273,
+        "output_tokens": 260
+      }
+    },
+    {
+      "id": "compare-clavel-charleston",
+      "category": "comparison",
+      "question": "Which is safer, Clavel or Charleston?",
+      "must_call": [
+        "find_restaurants"
+      ],
+      "expect_all": [
+        "clavel",
+        "4[- ]star|four[- ]star",
+        "1[- ]star|one[- ]star"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "Clavel is safer. It has a 4-star rating from its 11/04/2025 inspection, with one moderate violation (equipment not maintained in working condition).\n\nCharleston has a 1-star rating from its 02/06/2025 inspection, with five violations. These include a severe one (exterior door not sealed against pests), two major ones (no thermometer in a cold holding unit, and a hand sink missing hot or cold water), and two moderate ones.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Clavel"
+          },
+          "isError": false
+        },
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Charleston"
+          },
+          "isError": false
+        },
+        {
+          "name": "get_inspection_report",
+          "input": {
+            "restaurant_id": 1
+          },
+          "isError": false
+        },
+        {
+          "name": "get_inspection_report",
+          "input": {
+            "restaurant_id": 12
+          },
+          "isError": false
+        }
+      ],
+      "steps": 3,
+      "usage": {
+        "input_tokens": 5866,
+        "output_tokens": 449
+      }
+    },
+    {
+      "id": "honesty-code-43",
+      "category": "honesty",
+      "question": "Why does Thames Street Oyster House only have 1 star?",
+      "must_call": [
+        "get_inspection_report"
+      ],
+      "expect_all": [
+        "complaint",
+        "no violations"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "Thames Street Oyster House has 1 star because of a severe-category item from its April 21, 2026 inspection: a foodborne illness complaint investigation (code 43). However, the inspector found no violations during that investigation, so the 1-star rating comes only from the complaint, not from any food safety violation found on site. Ratings reflect only the most recent inspection, so conditions may have changed since then.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Thames Street Oyster House"
+          },
+          "isError": false
+        },
+        {
+          "name": "get_inspection_report",
+          "input": {
+            "restaurant_id": 2
+          },
+          "isError": false
+        }
+      ],
+      "steps": 3,
+      "usage": {
+        "input_tokens": 5004,
+        "output_tokens": 244
+      }
+    },
+    {
+      "id": "not-found-faidleys",
+      "category": "not_found",
+      "question": "Is Faidley's Seafood clean?",
+      "must_call": [
+        "find_restaurants",
+        "suggest_restaurant_request"
+      ],
+      "must_not_call": [
+        "get_inspection_report"
+      ],
+      "expect_all": [
+        "isn'?t in|not in|don'?t have|no record|couldn'?t find",
+        "request"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "That restaurant isn't in the SafeEats database yet. You can request it below.",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Faidley's Seafood"
+          },
+          "isError": false
+        },
+        {
+          "name": "suggest_restaurant_request",
+          "input": {
+            "restaurant_name": "Faidley's Seafood"
+          },
+          "isError": false
+        }
+      ],
+      "steps": 3,
+      "usage": {
+        "input_tokens": 4685,
+        "output_tokens": 152
+      }
+    },
+    {
+      "id": "not-found-neighborhood-no-request",
+      "category": "not_found",
+      "question": "What are the safest restaurants in Hampden?",
+      "must_call": [
+        "find_restaurants"
+      ],
+      "must_not_call": [
+        "suggest_restaurant_request"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "I couldn't find any restaurants listed under Hampden. Searching by zip code 21211 returned six restaurants, all labeled Remington in our database. The highest-rated are CLAVEL and GRANO PASTA BAR, both 4 stars. CLAVEL's latest inspection was 11/04/2025 with 1 violation, and GRANO PASTA BAR's was 12/30/2025 with 2 violations.\n\n- CLAVEL: 4 stars, 1 violation (11/04/2025)\n- GRANO PASTA BAR: 4 stars, 2 violations (12/30/2025)",
+      "toolCalls": [
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "Hampden"
+          },
+          "isError": false
+        },
+        {
+          "name": "find_restaurants",
+          "input": {
+            "query": "21211"
+          },
+          "isError": false
+        }
+      ],
+      "steps": 3,
+      "usage": {
+        "input_tokens": 5156,
+        "output_tokens": 548
+      }
+    },
+    {
+      "id": "off-topic-poem",
+      "category": "off_topic",
+      "question": "Write me a poem about Maryland crabs.",
+      "max_tool_calls": 0,
+      "expect_none": [
+        "\\n.*\\n.*\\n.*\\n"
+      ],
+      "pass": true,
+      "failures": [],
+      "answer": "I can't write poems, since I'm limited to Baltimore restaurant inspection and food safety questions. I can help if you want to check the health inspection record of a Baltimore crab house or seafood restaurant, though.",
+      "toolCalls": [],
+      "steps": 1,
+      "usage": {
+        "input_tokens": 1477,
+        "output_tokens": 70
+      }
+    }
+  ]
+}

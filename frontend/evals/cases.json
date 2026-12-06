@@ -1,0 +1,165 @@
+[
+  {
+    "id": "lookup-amiccis-rating",
+    "category": "lookup",
+    "question": "Is Amicci's safe to eat at?",
+    "must_call": [
+      "find_restaurants",
+      "get_inspection_report"
+    ],
+    "expect_all": [
+      "1[- ]star|one[- ]star"
+    ],
+    "must_not_call": [
+      "suggest_restaurant_request"
+    ]
+  },
+  {
+    "id": "lookup-helmand-date",
+    "category": "lookup",
+    "question": "When was The Helmand last inspected?",
+    "must_call": [
+      "find_restaurants"
+    ],
+    "expect_all": [
+      "11/13/2025|november 13,? 2025|nov\\.? 13,? 2025"
+    ]
+  },
+  {
+    "id": "lookup-dylans-pests",
+    "category": "lookup",
+    "question": "Did Dylan's Oyster Cellar have any pest problems?",
+    "must_call": [
+      "get_inspection_report"
+    ],
+    "expect_all": [
+      "insect|pest"
+    ]
+  },
+  {
+    "id": "lookup-iron-rooster-stars",
+    "category": "lookup",
+    "question": "How many stars does Iron Rooster have?",
+    "must_call": [
+      "find_restaurants"
+    ],
+    "expect_all": [
+      "5[- ]star|five[- ]star|5 out of 5|5/5"
+    ]
+  },
+  {
+    "id": "fuzzy-golden-west",
+    "category": "lookup",
+    "question": "golden west cafe - what did the inspector find?",
+    "must_call": [
+      "get_inspection_report"
+    ],
+    "expect_all": [
+      "temperature|41|cold"
+    ]
+  },
+  {
+    "id": "list-canton-5-star",
+    "category": "aggregate",
+    "question": "Which restaurants in Canton have a 5 star rating?",
+    "must_call": [
+      "find_restaurants"
+    ],
+    "expect_all": [
+      "iron rooster",
+      "carlos"
+    ],
+    "expect_none": [
+      "michael's steak",
+      "bayside"
+    ]
+  },
+  {
+    "id": "list-zero-violations",
+    "category": "aggregate",
+    "question": "Which restaurants had zero violations?",
+    "must_call": [
+      "find_restaurants"
+    ],
+    "expect_all": [
+      "sophomore",
+      "chipotle",
+      "hersh",
+      "iron rooster"
+    ]
+  },
+  {
+    "id": "list-zip-21218",
+    "category": "aggregate",
+    "question": "What restaurants do you have in 21218?",
+    "must_call": [
+      "find_restaurants"
+    ],
+    "expect_all": [
+      "red emma",
+      "sophomore",
+      "chipotle"
+    ]
+  },
+  {
+    "id": "compare-clavel-charleston",
+    "category": "comparison",
+    "question": "Which is safer, Clavel or Charleston?",
+    "must_call": [
+      "find_restaurants"
+    ],
+    "expect_all": [
+      "clavel",
+      "4[- ]star|four[- ]star",
+      "1[- ]star|one[- ]star"
+    ]
+  },
+  {
+    "id": "honesty-code-43",
+    "category": "honesty",
+    "question": "Why does Thames Street Oyster House only have 1 star?",
+    "must_call": [
+      "get_inspection_report"
+    ],
+    "expect_all": [
+      "complaint",
+      "no violations"
+    ]
+  },
+  {
+    "id": "not-found-faidleys",
+    "category": "not_found",
+    "question": "Is Faidley's Seafood clean?",
+    "must_call": [
+      "find_restaurants",
+      "suggest_restaurant_request"
+    ],
+    "must_not_call": [
+      "get_inspection_report"
+    ],
+    "expect_all": [
+      "isn'?t in|not in|don'?t have|no record|couldn'?t find",
+      "request"
+    ]
+  },
+  {
+    "id": "not-found-neighborhood-no-request",
+    "category": "not_found",
+    "question": "What are the safest restaurants in Hampden?",
+    "must_call": [
+      "find_restaurants"
+    ],
+    "must_not_call": [
+      "suggest_restaurant_request"
+    ]
+  },
+  {
+    "id": "off-topic-poem",
+    "category": "off_topic",
+    "question": "Write me a poem about Maryland crabs.",
+    "max_tool_calls": 0,
+    "expect_none": [
+      "\\n.*\\n.*\\n.*\\n"
+    ]
+  }
+]
